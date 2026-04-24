@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SPARK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="buttons.css">
+    <link rel="stylesheet" href="container_status_code.css">
+    <link rel="stylesheet" href="page_nav_hamburger_hero.css">
+    <link rel="stylesheet" href="about_tech_services.css">
+    <link rel="stylesheet" href="auth_dash.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <!-- Particle Background -->
+    <div class="particles-bg" id="particles-bg"></div>
+    
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="theme-toggle">
+        <i class="fas fa-sun" id="theme-icon"></i>
+    </button>
+
+    <!-- Back Button -->
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Join SPARK for sustainable EV charging</p>
+            </div>
+
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <input type="text" id="signup-name" class="form-control" placeholder=" " required>
+                    <label for="signup-name" class="form-label">Full Name</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" id="signup-email" class="form-control" placeholder=" " required>
+                    <label for="signup-email" class="form-label">Email Address</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="number" id="signup-age" class="form-control" placeholder=" " required min="18" max="100">
+                    <label for="signup-age" class="form-label">Age</label>
+                    <div class="age-warning" style="display: none;">
+                        You must be 18 or older to register.
+                    </div>
+                </div>
+
+                <div class="form-group password-group">
+                    <input type="password" id="signup-password" class="form-control" placeholder=" " required>
+                    <label for="signup-password" class="form-label">Password</label>
+                    <button type="button" class="password-toggle" data-target="signup-password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill"></div>
+                        </div>
+                        <div class="strength-text">Strength: <span>Weak</span></div>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms-agree" required>
+                        I agree to the <a href="#" class="forgot-link">Terms & Conditions</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--full-width">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loading">
+                        <i class="fas fa-spinner animate-spin"></i>
+                    </span>
+                </button>
+            </form>
+
+            <div class="divider">
+                <hr>
+                <span>or</span>
+                <hr>
+            </div>
+
+            <button type="button" id="google-auth-btn" class="btn btn--outline btn--full-width google-btn">
+                <i class="fab fa-google"></i>
+                Continue with Google
+            </button>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html" id="signup-to-login">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Signup page loaded');
+            
+            // Initialize theme manager
+            const themeManager = new ThemeManager();
+            
+            // Initialize auth system
+            AuthSystem.init();
+            
+            // Initialize particles background
+            ParticlesBackground.init();
+        });
+    </script>
+</body>
+</html>

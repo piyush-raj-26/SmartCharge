@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPARK - Powering Mobility, Anywhere</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="buttons.css">
+    <link rel="stylesheet" href="container_status_code.css">
+    <link rel="stylesheet" href="page_nav_hamburger_hero.css">
+    <link rel="stylesheet" href="about_tech_services.css">
+    <link rel="stylesheet" href="auth_dash.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-bg" class="particles-bg"></div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <i id="theme-icon" class="fas fa-sun"></i>
+    </button>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>SPARK</span>
+                </div>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#tech" class="nav-link">Technology</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="login.html" class="btn btn--primary btn--sm nav-cta" id="nav-get-started">Get Started</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero section">
+            <div class="hero-content" data-reveal>
+                <h1 class="hero-title">Powering Mobility, Anywhere</h1>
+                <p class="hero-subtitle">
+                    Revolutionary mobile EV charging solutions that come to you. Fast, reliable, and sustainable.
+                </p>
+                <div class="hero-actions">
+                    <a href="signup.html" class="btn btn--primary btn--lg" id="hero-start-charging">
+                        <i class="fas fa-bolt"></i>
+                        Start Charging
+                    </a>
+                    <button class="btn btn--outline btn--lg" id="hero-watch-demo">
+                        <i class="fas fa-play"></i>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-stats" data-reveal>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="1000">0</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="99.9">0</div>
+                    <div class="stat-label">% Uptime</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about section">
+            <div class="container">
+                <h2 class="section-title" data-reveal>Why Choose SPARK?</h2>
+                <div class="about-grid">
+                    <div class="impact-card glass-card" data-reveal>
+                        <div class="card-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Sustainability</h3>
+                        <p class="service-learn-more">100% renewable energy sources powering our mobile charging fleet. Reducing carbon footprint one charge at a time.</p>
+                    </div>
+                    <div class="impact-card glass-card" data-reveal>
+                        <div class="card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Reliability</h3>
+                        <p class="service-learn-more">99.9% uptime guarantee with redundant systems. Our mobile vans ensure you're never stranded without power.</p>
+                    </div>
+                    <div class="impact-card glass-card" data-reveal>
+                        <div class="card-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>Coverage</h3>
+                        <p class="service-learn-more">Pan-India coverage with 50+ cities. Expanding rapidly to ensure you're covered wherever you go.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section id="tech" class="tech section">
+            <div class="container">
+                <h2 class="section-title" data-reveal>Next-Gen Technology</h2>
+                <div class="tech-stats">
+                    <div class="tech-stat glass-card" data-reveal>
+                        <div class="tech-number" data-target="30">0</div>
+                        <div class="tech-unit">min</div>
+                        <div class="tech-label">Fast Charging</div>
+                    </div>
+                    <div class="tech-stat glass-card" data-reveal>
+                        <div class="tech-number" data-target="3">0</div>
+                        <div class="tech-unit">₹/km</div>
+                        <div class="tech-label">Cost Effective</div>
+                    </div>
+                    <div class="tech-stat glass-card" data-reveal>
+                        <div class="tech-number" data-target="100">0</div>
+                        <div class="tech-unit">km</div>
+                        <div class="tech-label">Range Boost</div>
+                    </div>
+                    <div class="tech-stat glass-card" data-reveal style="text-align: center;">
+    <div style="display: flex; justify-content: center; gap: 20px;">
+        <div>
+            <span class="tech-number" data-target="2W" style="font-size: 2rem;">0</span>
+            <span style="font-size: 1.5rem; font-weight: bold;">W</span>
+        </div>
+        <div>
+            <span class="tech-number" data-target="3W" style="font-size: 2rem;">0</span>
+            <span style="font-size: 1.5rem; font-weight: bold;">W</span>
+        </div>
+        <div>
+            <span class="tech-number" data-target="4W" style="font-size: 2rem;">0</span>
+            <span style="font-size: 1.5rem; font-weight: bold;">W</span>
+        </div>
+    </div>
+    <div class="tech-label" style="margin-top: 8px;">All types of EVs covered</div>
+</div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services section">
+            <div class="container">
+                <h2 class="section-title" data-reveal>Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card glass-card" data-reveal>
+                        <div class="service-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Mobile Charging</h3>
+                        <p>On-demand EV charging at your location</p>
+                        <button class="btn btn--outline btn--sm service-learn-more">Learn More</button>
+                    </div>
+                    <div class="service-card glass-card" data-reveal>
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Fleet Solutions</h3>
+                        <p>Enterprise charging solutions for fleets</p>
+                        <button class="btn btn--outline btn--sm service-learn-more">Learn More</button>
+                    </div>
+                   
+                    <div class="service-card glass-card" data-reveal>
+                        <div class="service-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p>Round-the-clock customer assistance</p>
+                        <button class="btn btn--outline btn--sm service-learn-more">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section">
+            <div class="container">
+                <h2 class="section-title" data-reveal>Get In Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info" data-reveal>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 9876 543 210</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>demo@spark.in</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Mumbai, Delhi, Bangalore</span>
+                        </div>
+                    </div>
+                    <div class="social-links" data-reveal>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <i class="fas fa-bolt"></i>
+                        <span>SPARK</span>
+                    </div>
+                    <p>&copy; 2025 SPARK. All rights reserved. Powering the future of mobility.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

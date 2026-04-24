@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SPARK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="buttons.css">
+    <link rel="stylesheet" href="container_status_code.css">
+    <link rel="stylesheet" href="page_nav_hamburger_hero.css">
+    <link rel="stylesheet" href="about_tech_services.css">
+    <link rel="stylesheet" href="auth_dash.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-bg" class="particles-bg"></div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <i id="theme-icon" class="fas fa-sun"></i>
+    </button>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page active">
+        <div class="dashboard">
+            <!-- Dashboard Navigation -->
+            <nav class="dashboard-nav glass-card">
+                <div class="nav-brand">
+                    <i class="fas fa-bolt"></i>
+                    <span>SPARK</span>
+                </div>
+                <div class="nav-user">
+                    <div class="user-info">
+                        <span>Welcome back, <span id="user-name">Jai</span>!</span>
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <button class="btn btn--outline btn--sm" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Dashboard Container -->
+            <div class="dashboard-container">
+                <!-- Sidebar -->
+                <aside class="sidebar glass-card">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="menu-item active" data-section="overview">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Overview</span>
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="vehicles">
+                            <i class="fas fa-car"></i>
+                            <span>My Vehicles</span>
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="booking">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Book Charging</span>
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="history">
+                            <i class="fas fa-history"></i>
+                            <span>Charging History</span>
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="analytics">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="payments">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payments</span>
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="support">
+                            <i class="fas fa-headset"></i>
+                            <span>Support</span>
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="dashboard-content">
+                    <!-- Overview Section -->
+                    <section id="overview-section" class="dashboard-section active">
+                        <div class="section-header">
+                            <div>
+                                <h2>Welcome back, <span id="welcome-name">Jai</span>!</h2>
+                                <p>Here's what's happening with your EV charging</p>
+                            </div>
+                        </div>
+
+                        <!-- Stats Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-charging-station"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="total-sessions">156</div>
+                                    <div class="stat-label">Total Sessions</div>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="total-energy">4,250.6</div>
+                                    <div class="stat-label">kWh Charged</div>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-rupee-sign"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="total-savings">₹12,500</div>
+                                    <div class="stat-label">Total Savings</div>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="avg-time">24 min</div>
+                                    <div class="stat-label">Avg. Charge Time</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="recent-activity glass-card">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list" id="recent-activity-list">
+                                <!-- Activity items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Vehicles Section -->
+                    <section id="vehicles-section" class="dashboard-section">
+                        <div class="section-header">
+                            <div>
+                                <h2>My Vehicles</h2>
+                                <p>Manage your electric vehicles</p>
+                            </div>
+                            <button class="btn btn--primary" id="add-vehicle-btn">
+                                <i class="fas fa-plus"></i>
+                                Add Vehicle
+                            </button>
+                        </div>
+
+                        <div class="vehicles-grid" id="vehicles-grid">
+                            <!-- Vehicle cards will be populated by JavaScript -->
+                        </div>
+                    </section>
+
+                    <!-- Booking Section -->
+                    <section id="booking-section" class="dashboard-section">
+                        <div class="section-header">
+                            <div>
+                                <h2>Book Mobile Charging</h2>
+                                <p>Get your EV charged wherever you are</p>
+                            </div>
+                        </div>
+
+                        <div class="booking-container">
+                            <div class="booking-form glass-card">
+                                <h3>Charging Details</h3>
+                                <form id="charging-form">
+                                    <div class="form-group">
+                                        <label class="form-label"></label>
+                                        <select id="booking-vehicle" class="form-control" required>
+                                            <option value="">Choose your vehicle</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Location</label>
+                                        <div class="location-input">
+                                            <input type="text" id="booking-location" class="form-control" 
+                                                   placeholder="Enter your location" required>
+                                            <button type="button" class="location-btn" id="get-location">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Current Battery Level</label>
+                                        <div class="battery-slider">
+                                            <input type="range" id="battery-level" class="slider" 
+                                                   min="5" max="80" value="20">
+                                            <div class="battery-display">
+                                                <span id="battery-display">20%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="cost-estimate glass-card">
+                                        <h4>Cost Estimate</h4>
+                                        <div class="estimate-details">
+                                            <div class="estimate-row">
+                                                <span>Energy Required:</span>
+                                                <span id="energy-required">45 kWh</span>
+                                            </div>
+                                            <div class="estimate-row">
+                                                <span>Charging Fee:</span>
+                                                <span id="charging-fee">₹540</span>
+                                            </div>
+                                            <div class="estimate-row">
+                                                <span>Service Fee:</span>
+                                                <span id="service-fee">₹50</span>
+                                            </div>
+                                            <div class="estimate-row">
+                                                <span>Total Cost:</span>
+                                                <span id="total-cost">₹590</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn--primary btn--full-width">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        Book Mobile Charging
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="booking-status glass-card" id="booking-status" style="display: none;">
+                                <h3>Booking Status</h3>
+                                <div class="status-progress">
+                                    <div class="progress-step active">
+                                        <div class="step-icon">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="step-label">Confirmed</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-icon">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="step-label">En Route</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-icon">
+                                            <i class="fas fa-charging-station"></i>
+                                        </div>
+                                        <div class="step-label">Charging</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-icon">
+                                            <i class="fas fa-flag-checkered"></i>
+                                        </div>
+                                        <div class="step-label">Complete</div>
+                                    </div>
+                                </div>
+
+                                <div class="status-info">
+                                    <h4 id="status-title">Booking Confirmed!</h4>
+                                    <p id="status-message">Your mobile charging service has been confirmed. Our technician will arrive shortly.</p>
+                                    
+                                    <div class="eta-display">
+                                        <i class="fas fa-clock"></i>
+                                        <span>ETA: <span id="eta-time">15 minutes</span></span>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn--outline btn--full-width" id="cancel-booking">
+                                    Cancel Booking
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- History Section -->
+                    <section id="history-section" class="dashboard-section">
+                        <div class="section-header">
+                            <div>
+                                <h2>Charging History</h2>
+                                <p>Track your charging sessions</p>
+                            </div>
+                            <select id="history-filter" class="form-control" style="width: auto;">
+                                <option value="all">All Sessions</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+
+                        <div class="glass-card">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Location</th>
+                                        <th>Vehicle</th>
+                                        <th>Energy</th>
+                                        <th>Duration</th>
+                                        <th>Cost</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-table-body">
+                                    <!-- History rows will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Analytics Section -->
+                    <section id="analytics-section" class="dashboard-section">
+                        <div class="section-header">
+                            <div>
+                                <h2>EV Analytics</h2>
+                                <p>Track your charging patterns and energy usage</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container glass-card">
+                            <h3>Weekly Energy Usage</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="energy-chart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Payments Section -->
+                    <section id="payments-section" class="dashboard-section">
+                        <div class="section-header">
+                            <div>
+                                <h2>Payment Management</h2>
+                                <p>Manage your payment methods and transactions</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3>Transaction History</h3>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-table-body">
+                                    <!-- Transaction rows will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Support Section -->
+                    <section id="support-section" class="dashboard-section">
+                        <div class="section-header">
+                            <div>
+                                <h2>Support Center</h2>
+                                <p>Get help with your SPARK experience</p>
+                            </div>
+                        </div>
+
+                        <div class="support-container">
+                            <div class="support-form glass-card">
+                                <h3>Create Support Ticket</h3>
+                                <form id="support-form">
+                                    <div class="form-group">
+                                        <label class="form-label">Subject</label>
+                                        <input type="text" class="form-control" placeholder="Brief description of your issue" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Category</label>
+                                        <select class="form-control" required>
+                                            <option value="">Select category</option>
+                                            <option value="technical">Technical Issue</option>
+                                            <option value="billing">Billing Question</option>
+                                            <option value="service">Service Request</option>
+                                            <option value="feedback">Feedback</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Message</label>
+                                        <textarea class="form-control" rows="4" placeholder="Describe your issue in detail" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary btn--full-width">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Submit Ticket
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="faq-section glass-card">
+                                <h3>Frequently Asked Questions</h3>
+                                <div class="faq-list">
+                                    <div class="faq-item">
+                                        <div class="faq-question">
+                                            How long does mobile charging take?
+                                        </div>
+                                        <div class="faq-answer" style="display: none;">
+                                            <p>Typically 20-40 minutes depending on your vehicle's battery capacity and current charge level.</p>
+                                        </div>
+                                    </div>
+                                    <div class="faq-item">
+                                        <div class="faq-question">
+                                            What's the coverage area?
+                                        </div>
+                                        <div class="faq-answer" style="display: none;">
+                                            <p>We cover 50+ cities across India with 24/7 availability in metro areas.</p>
+                                        </div>
+                                    </div>
+                                    <div class="faq-item">
+                                        <div class="faq-question">
+                                            How do I track my charging session?
+                                        </div>
+                                        <div class="faq-answer" style="display: none;">
+                                            <p>You can track real-time progress in the booking section of your dashboard.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Settings Section -->
+                    <section id="settings-section" class="dashboard-section">
+                        <div class="section-header">
+                            <div>
+                                <h2>Settings</h2>
+                                <p>Manage your account preferences and settings</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3>Profile Information</h3>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" value="Jai">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" value="demo@spark.in" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX">
+                                </div>
+                                <button type="submit" class="btn btn--primary">
+                                    <i class="fas fa-save"></i>
+                                    Save Changes
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Vehicle Modal -->
+    <div id="add-vehicle-modal" class="modal hidden">
+        <div class="modal-overlay">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h3>Add New Vehicle</h3>
+                    <button class="modal-close" id="close-vehicle-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="add-vehicle-form">
+                    <div class="form-group">
+                        <label class="form-label">Vehicle Make</label>
+                        <select class="form-control" id="vehicle-make" required>
+                            <option value="">Select Make</option>
+                            <option value="Tesla">Tesla</option>
+                            <option value="Tata">Tata</option>
+                            <option value="Mahindra">Mahindra</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Audi">Audi</option>
+                            <option value="Mercedes">Mercedes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Vehicle Model</label>
+                        <input type="text" class="form-control" id="vehicle-model" placeholder="e.g., Model 3" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Battery Capacity (kWh)</label>
+                        <input type="number" class="form-control" id="vehicle-capacity" placeholder="75" min="10" max="200" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Registration Number</label>
+                        <input type="text" class="form-control" id="vehicle-registration" placeholder="MH12AB1234" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn--outline" id="cancel-vehicle-modal">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Add Vehicle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal" class="modal hidden">
+        <div class="modal-overlay">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h3>Confirm Logout</h3>
+                </div>
+                <p>Are you sure you want to logout from SPARK?</p>
+                <div class="modal-actions">
+                    <button class="btn btn--outline" id="cancel-logout">Cancel</button>
+                    <button class="btn btn--primary" id="confirm-logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
